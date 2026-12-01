@@ -107,18 +107,28 @@ React Router.
 
 ## Deployment
 
-The GitHub Actions workflow builds the app and publishes `dist/` to the `gh-pages` branch.
+Every push to `master` runs `.github/workflows/deploy.yml`: it type-checks and builds
+the site, then publishes `dist/` to GitHub Pages with GitHub's official Pages actions.
+You can also re-run it by hand from the **Actions** tab ("Run workflow").
+
+One-time setup:
+
+1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
+2. **Custom domain:** `engineerit.tech`; tick **Enforce HTTPS** once GitHub has issued
+   the certificate.
+3. **DNS** (Cloudflare), every record set to **DNS only** (grey cloud) so GitHub can
+   issue the HTTPS certificate:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+   | CNAME | `www` | `dennisenginnerit.github.io` |
 
 GitHub Pages has no server-side routing, so the build also emits `clients.html` and
 `clients/index.html` (so `/clients` is a real, indexable page) and `404.html` (so
 unknown URLs still load the app and show the custom 404 page). If you add a route,
 add it to `STATIC_ROUTES` in `vite.config.ts`.
-
-> **Note:** the workflow triggers on pushes to `main`, but this repository's default
-> branch is `master`, so pushes will not deploy until one of them is changed.
-
-To enable Pages: **Settings → Pages → Source → Deploy from a branch**, branch `gh-pages`,
-folder `/ (root)`.
 
 ## Licence
 
