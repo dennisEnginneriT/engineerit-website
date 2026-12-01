@@ -1,0 +1,78 @@
+.dot,
+.ring {
+  position: fixed;
+  z-index: 400;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  transition: opacity 0.25s;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out),
+    background-color 0.25s,
+    border-color 0.25s,
+    scale 0.2s var(--ease-out),
+    opacity 0.25s;
+}
+
+.ring[data-state="hover"] {
+  width: 74px;
+  height: 74px;
+  margin: -37px 0 0 -37px;
+  background: #fff;
+}
+
+/* With a label the ring becomes a lime marker sticker (no blending). */
+.ring[data-state="label"] {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  mix-blend-mode: normal;
+}
+
+.ring[data-state="text"] {
+  opacity: 0;
+}
+
+.ring[data-down="1"] {
+  scale: 0.82;
+}
+
+.dot[data-hidden="1"],
+.ring[data-hidden="1"] {
+  opacity: 0;
+}
+
+.label {
+  font: 400 0.95rem/1 var(--f-hand);
+  color: var(--ink);
+  text-align: center;
+  rotate: -8deg;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ring[data-state="label"] .label {
+  opacity: 1;
+}

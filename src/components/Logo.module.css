@@ -1,0 +1,95 @@
+/* ---- square mark ------------------------------------------------------------ */
+.lockup {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+
+/* Clean interior, so the mark never picks up background textures. */
+.paper {
+  fill: var(--logo-paper, var(--paper));
+}
+
+/* Drawn as a 32-unit stroke so it can ink itself in; square caps close the corner. */
+.frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 32;
+  stroke-linecap: square;
+}
+
+.word,
+.badge {
+  fill: currentColor;
+}
+
+.animate .frame {
+  --dur: 1.15s;
+}
+.animate .word {
+  opacity: 0;
+  translate: 0 70px;
+  transition:
+    opacity 0.6s var(--ease-out) 0.65s,
+    translate 0.9s var(--ease-out) 0.65s;
+}
+.animate .badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+  rotate: -50deg;
+  transition:
+    scale 0.6s var(--ease-spring) 1.15s,
+    rotate 0.9s var(--ease-spring) 1.15s;
+}
+.animate[data-inview] .word {
+  opacity: 1;
+  translate: 0 0;
+}
+.animate[data-inview] .badge {
+  scale: 1;
+  rotate: 0deg;
+}
+
+/* ---- wordmark & badge -------------------------------------------------------- */
+.wordmark {
+  display: block;
+  height: 1em;
+  width: auto;
+  aspect-ratio: 903 / 243;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.stamp {
+  scale: 0;
+  rotate: -60deg;
+  transition:
+    scale 0.55s var(--ease-spring),
+    rotate 0.8s var(--ease-spring);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.stamp[data-inview] {
+  scale: 1;
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate .word,
+  .animate .badge,
+  .stamp {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    rotate: 0deg;
+  }
+}

@@ -1,0 +1,114 @@
+.card {
+  position: relative;
+  padding: 18px 18px 14px;
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  rotate: 2.5deg;
+}
+
+.tape {
+  top: -13px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -4deg;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px solid rgb(242 237 225 / 0.6);
+  font: 600 0.66rem/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.node {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bar {
+  stroke: var(--lime);
+  stroke-width: 11;
+  stroke-linecap: butt;
+}
+
+.gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turn 14s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.flows path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 4;
+  stroke-dasharray: 7 8;
+  animation: flow 0.9s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+.heads path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.labels text {
+  fill: var(--paper);
+  font: 700 13px var(--f-mono);
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+}
+
+.notes text {
+  fill: var(--lime);
+  font: 600 25px var(--f-pen);
+}
+.notes path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.dims path {
+  fill: none;
+  stroke: rgb(242 237 225 / 0.75);
+  stroke-width: 1.5;
+}
+.dims rect {
+  fill: var(--cobalt);
+}
+.dims text {
+  fill: var(--paper);
+  font: 600 11px var(--f-mono);
+  letter-spacing: 0.14em;
+  text-anchor: middle;
+}

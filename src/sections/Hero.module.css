@@ -1,0 +1,295 @@
+.body {
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 30px) calc(var(--gutter) + var(--rail)) 110px var(--gutter);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 30px;
+}
+
+/* ---- the mark as Fig. 00 ---------------------------------------------------- */
+.brand {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 560px);
+}
+
+.dim {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  font: 600 0.62rem/1 var(--f-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fig {
+  opacity: 0.7;
+}
+
+.dimLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 14px;
+}
+.dimLine::before {
+  content: "";
+  position: absolute;
+  inset: 50% 1px auto;
+  border-top: 1.5px solid currentColor;
+  scale: 0 1;
+  transition: scale 1s var(--ease-out) 0.2s;
+}
+.dim[data-inview] .dimLine::before {
+  scale: 1 1;
+}
+
+.dimArrowL,
+.dimArrowR {
+  position: absolute;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.dimArrowL {
+  left: 0;
+}
+.dimArrowR {
+  right: 0;
+}
+
+.dimLabel {
+  position: relative;
+  padding: 0 10px;
+  background: var(--paper);
+  letter-spacing: 0.2em;
+}
+
+.logo {
+  width: 100%;
+}
+
+/* Caption lines set as live text, positioned and scaled like the master. */
+.captions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 2.8cqw;
+  font-family: var(--f-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.capLeft,
+.capRight {
+  display: grid;
+}
+.capLeft {
+  font-size: max(11px, 2.45cqw);
+  font-weight: 300;
+  line-height: 1.04;
+}
+.capRight {
+  justify-items: end;
+  text-align: right;
+  font-size: max(12px, 3.05cqw);
+  font-weight: 300;
+  line-height: 1.04;
+}
+.capRight b {
+  font-weight: 700;
+}
+
+.notes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--cobalt);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+}
+.noteLeft,
+.noteRight {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.noteLeft {
+  rotate: -3deg;
+}
+.noteRight {
+  rotate: 2deg;
+}
+.noteArrowL,
+.noteArrowR {
+  width: 1.9em;
+  color: var(--orange);
+  flex: none;
+}
+.noteArrowL {
+  scale: -1 -1;
+  rotate: 18deg;
+  translate: 0 -0.5em;
+}
+.noteArrowR {
+  scale: 1 -1;
+  rotate: -18deg;
+  translate: 0 -0.5em;
+}
+
+/* ---- copy ------------------------------------------------------------------ */
+.copy {
+  position: relative;
+  display: grid;
+  gap: 22px;
+}
+
+.title {
+  position: relative;
+  justify-self: start;
+  font-size: clamp(3rem, 13vw, 7rem);
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.16em;
+  width: 82%;
+  height: 0.22em;
+  color: var(--cobalt);
+}
+
+.lede {
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 1.5vw, 1.42rem);
+  font-weight: 450;
+  line-height: 1.42;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+/* Small screens: an in-flow sticker after the buttons; desktop: pinned top-right. */
+.badge {
+  --size: 112px;
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  margin-top: 0;
+  border-radius: 50%;
+  text-decoration: none;
+  rotate: 6deg;
+}
+.badge > span {
+  --size: inherit;
+  transition: scale 0.4s var(--ease-spring);
+}
+.badge:hover > span {
+  scale: 1.08;
+}
+
+/* ---- decoration --------------------------------------------------------------- */
+.halftone {
+  position: absolute;
+  top: -8%;
+  right: -14%;
+  width: min(72vw, 860px);
+  aspect-ratio: 1;
+  background-image: radial-gradient(circle, var(--ink) 0 1.6px, transparent 2.1px);
+  background-size: 10px 10px;
+  -webkit-mask-image: radial-gradient(circle at 60% 40%, #000 0 18%, transparent 62%);
+  mask-image: radial-gradient(circle at 60% 40%, #000 0 18%, transparent 62%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: calc(var(--header-h) + 64px);
+  right: calc(var(--gutter) + var(--rail) + 4px);
+  width: 28px;
+  color: var(--orange);
+  animation: spin 9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.titleblock {
+  display: none;
+}
+
+/* ---- tablet ------------------------------------------------------------------- */
+@media (min-width: 720px) {
+  .badge {
+    --size: 132px;
+  }
+}
+
+/* ---- desktop: mark left, statement right --------------------------------------- */
+@media (min-width: 1100px) {
+  .body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(56px, 7vw, 130px);
+    row-gap: 22px;
+    align-items: center;
+  }
+
+  .kicker {
+    grid-column: 1 / -1;
+  }
+
+  /* Square sized by the viewport height so the whole drawing fits on screen. */
+  .brand {
+    width: min(40vw, calc(100svh - var(--header-h) - 300px), 600px);
+    min-width: 380px;
+  }
+
+  .copy {
+    padding-top: 40px;
+  }
+
+  .title {
+    font-size: clamp(3.4rem, 5.6vw, 6.4rem);
+  }
+
+  .badge {
+    --size: 150px;
+    position: absolute;
+    top: -86px;
+    right: 2%;
+    margin: 0;
+    rotate: 0deg;
+  }
+
+  .titleblock {
+    position: absolute;
+    right: calc(var(--rail) + var(--gutter));
+    bottom: 104px;
+    display: grid;
+  }
+}
