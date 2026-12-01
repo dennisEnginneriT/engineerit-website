@@ -1,51 +1,62 @@
-# Builds and deploys the React app to the gh-pages branch
-# on every push to main.
+# Builds the site with Vite and publishes it to GitHub Pages on every push
+# to master (or on demand from the Actions tab).
 #
-# GitHub Pages setting → Source must be set to "Deploy from a branch"
-# with branch: gh-pages, folder: / (root).
+# One-time setup: Settings → Pages → Build and deployment → Source:
+# "GitHub Actions". The custom domain (engineerit.tech) and "Enforce HTTPS"
+# live on the same settings page.
 
-name: Build & Deploy
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
+  workflow_dispatch:
 
-# Allow only one deployment at a time; cancel any in-flight run.
-concurrency:
-  group: gh-pages-deploy
-  cancel-in-progress: true
-
-# Write access is required to push to the gh-pages branch.
+# Least privilege: read the code, write the Pages deployment, prove identity.
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; let a running one finish rather than cancel it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      # ── 1. Checkout source ────────────────────────────────────
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      # ── 2. Set up Node.js with dependency caching ─────────────
+      # No dependency cache on purpose: this job publishes the live site.
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
 
-      # ── 3. Install dependencies (clean install for CI) ────────
       - name: Install dependencies
         run: npm ci
 
-      # ── 4. Type-check and build production bundle ─────────────
-      - name: Build
+      - name: Type-check and build
         run: npm run build
 
-      # ── 5. Deploy dist/ to the gh-pages branch ────────────────
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

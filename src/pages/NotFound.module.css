@@ -1,0 +1,49 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--header-h) + 40px) var(--gutter) 60px;
+  color: var(--paper);
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  max-width: 1100px;
+}
+
+.inner > :first-child {
+  width: 100%;
+}
+
+.code {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: clamp(6rem, 26vw, 19rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--lime);
+}
+
+.pipe {
+  width: min(100%, 520px);
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.drip {
+  stroke: var(--lime);
+}
+
+.title {
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+}
+
+.sub {
+  max-width: 40ch;
+  font-size: 1.15rem;
+  font-weight: 500;
+}

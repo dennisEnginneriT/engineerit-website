@@ -1,0 +1,176 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(80px, 9vw, 140px) calc(var(--gutter) + var(--rail)) 0 var(--gutter);
+  color: var(--ink);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(20px, 3vw, 34px);
+  margin-bottom: clamp(70px, 10vw, 140px);
+}
+
+.title {
+  font-size: clamp(3rem, 9.4vw, 10rem);
+  font-weight: inherit;
+  line-height: 1;
+}
+
+.titleRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 0.24em;
+}
+
+/* "engineer iT." always stays together. */
+.keep {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.1em;
+  white-space: nowrap;
+}
+
+/* The logo's iT badge, stamped at the end of the sentence. */
+.it {
+  width: 0.92em;
+  height: 0.92em;
+  margin-bottom: 0.02em;
+  color: var(--ink);
+}
+
+.lede {
+  max-width: 36ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+}
+
+.mailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: 8px;
+}
+
+.mail {
+  position: relative;
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 5.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+.mail:hover {
+  color: var(--paper);
+}
+.mailLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.22em;
+  width: 100%;
+  height: 0.22em;
+  color: var(--paper);
+}
+
+.copy {
+  padding: 10px 16px 9px;
+  background: var(--ink);
+  color: var(--orange);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--paper);
+  font: 800 0.75rem/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    translate 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+.copy:focus-visible {
+  outline-color: var(--ink);
+}
+.copy:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--paper);
+}
+.copy:active {
+  translate: 4px 4px;
+  box-shadow: 0 0 0 var(--paper);
+}
+
+/* ---- footer ---------------------------------------------------------------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  margin-top: auto;
+  padding: 22px 0;
+  border-top: 3px solid var(--ink);
+  font: 600 0.75rem/1.4 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footNav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.footNav a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.3s var(--ease-out);
+}
+.footNav a:hover {
+  background-size: 100% 2px;
+}
+
+.legal {
+  opacity: 0.85;
+}
+
+.top {
+  justify-self: start;
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  rotate: -3deg;
+}
+
+/* ---- the wordmark as a giant sign-off, cropped by the page edge ------------- */
+.giant {
+  margin: 8px 0 0;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+  /* Crop only the tail of the "g" so the mark sits on the page edge. A
+     percentage margin is relative to the container's width — the same width
+     the wordmark spans — so the crop scales with it (2.4% ≈ 9% of its height). */
+  margin-bottom: -2.4%;
+}
+.giantMark {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 30px;
+  }
+}

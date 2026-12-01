@@ -1,0 +1,229 @@
+.body {
+  padding: clamp(80px, 9vw, 140px) calc(var(--gutter) + var(--rail)) clamp(80px, 9vw, 130px) var(--gutter);
+  color: var(--paper);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(40px, 6vw, 80px);
+}
+
+.head {
+  display: grid;
+  gap: 18px;
+}
+
+.title {
+  font-size: clamp(3rem, 9.5vw, 9.5rem);
+}
+
+.intro {
+  max-width: 42ch;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 500;
+}
+
+/* ---- flow ---------------------------------------------------------------- */
+.flow {
+  --p: 0;
+  position: relative;
+}
+
+.pathDesktop,
+.pathMobile {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ghostPath,
+.livePath {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.ghostPath {
+  stroke: rgb(242 237 225 / 0.28);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+}
+.livePath {
+  stroke: var(--lime);
+  stroke-width: 5;
+}
+
+/* Mobile: vertical line on the left, revealed top → bottom. */
+.pathDesktop {
+  display: none;
+}
+.pathMobile {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 100%;
+}
+.pathMobile .livePath {
+  clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
+}
+
+.steps {
+  display: grid;
+  gap: 34px;
+  padding-left: 58px;
+}
+
+.step {
+  position: relative;
+}
+
+.node {
+  position: absolute;
+  top: 6px;
+  left: -50px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  border: 3px solid var(--paper);
+}
+/* Fills lime once the line reaches this step's position. */
+.node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: clamp(0, calc((var(--p) - var(--at)) * 25), 1);
+  scale: clamp(0.2, calc((var(--p) - var(--at)) * 25), 1);
+}
+
+.card {
+  max-width: 34ch;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.num {
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  color: var(--lime);
+}
+
+.doodle {
+  width: 54px;
+  color: var(--paper);
+}
+
+.stepTitle {
+  font-family: var(--f-mono);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.stepBody {
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.stepNote {
+  margin-top: 10px;
+  color: var(--lime);
+  font-size: 1.4rem;
+  rotate: -3deg;
+  transform-origin: left;
+}
+
+.loopNote {
+  display: none;
+}
+
+.titleblock {
+  display: none;
+}
+
+/* ---- desktop: horizontal snake with alternating cards -------------------- */
+@media (min-width: 1100px) {
+  .flow {
+    height: 640px;
+  }
+
+  .pathMobile {
+    display: none;
+  }
+  .pathDesktop {
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .pathDesktop .livePath {
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+
+  .steps {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .step {
+    position: absolute;
+    left: calc(var(--n) * 20%);
+    width: 20%;
+    padding: 0 12px;
+  }
+  /* Odd steps sit above the line, even ones below. */
+  .step:nth-child(odd) {
+    bottom: calc(100% - 300 / 640 * 100%);
+    padding-bottom: 34px;
+  }
+  .step:nth-child(even) {
+    top: calc(352 / 640 * 100%);
+    padding-top: 34px;
+  }
+
+  .node {
+    left: 50%;
+    translate: -50% 0;
+  }
+  .step:nth-child(odd) .node {
+    top: auto;
+    bottom: -12px;
+  }
+  .step:nth-child(even) .node {
+    top: -12px;
+  }
+
+  .card {
+    max-width: 250px;
+    margin-inline: auto;
+  }
+
+  .loopNote {
+    position: absolute;
+    display: block;
+    left: 61%;
+    bottom: calc(100% - 268 / 640 * 100%);
+    color: var(--paper);
+    font-size: 1.3rem;
+    rotate: -5deg;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  .titleblock {
+    position: absolute;
+    right: calc(var(--rail) + var(--gutter));
+    bottom: 22px;
+    display: grid;
+  }
+}

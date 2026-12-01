@@ -1,0 +1,153 @@
+.body {
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 50px) var(--gutter) clamp(90px, 10vw, 150px);
+}
+
+.ghost {
+  position: absolute;
+  top: 26%;
+  left: -2vw;
+  font-family: var(--f-sans);
+  font-weight: 800;
+  font-size: clamp(7rem, 26vw, 30rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(43 59 255 / 0.18);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(26px, 4vw, 48px);
+}
+
+.head {
+  display: grid;
+  gap: 24px;
+  align-items: end;
+}
+
+.title {
+  position: relative;
+  justify-self: start;
+  font-size: clamp(3.6rem, 12vw, 12rem);
+}
+
+.ringed {
+  position: relative;
+  display: inline-block;
+}
+
+.circle {
+  position: absolute;
+  top: -22%;
+  left: -9%;
+  width: 124%;
+  height: 140%;
+  color: var(--orange);
+  pointer-events: none;
+}
+
+.intro {
+  display: grid;
+  gap: 10px;
+  max-width: 36ch;
+}
+
+.lede {
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hint {
+  color: var(--cobalt);
+  font-size: 1.45rem;
+  rotate: -2deg;
+}
+
+/* ---- sticker wall: a loose grid, every sticker at its own angle --------- */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: clamp(34px, 4vw, 64px) clamp(14px, 3vw, 40px);
+  align-items: center;
+  justify-items: center;
+  margin-top: clamp(20px, 4vw, 50px);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+}
+.cell > a {
+  max-width: 100%;
+}
+.cell img {
+  max-width: 100%;
+  height: auto;
+  max-height: var(--logo-h);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  min-width: 190px;
+  min-height: 120px;
+  padding: 20px 22px;
+  border: 3px dashed var(--ink);
+  border-radius: 12px;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  rotate: var(--r, 3deg);
+  transition:
+    rotate 0.45s var(--ease-spring),
+    background-color 0.25s,
+    scale 0.45s var(--ease-spring);
+}
+.empty .hand {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.emptyCta {
+  font: 700 0.7rem/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.empty:hover,
+.empty:focus-visible {
+  rotate: 0deg;
+  scale: 1.05;
+  background: var(--lime);
+}
+
+@media (min-width: 720px) {
+  .wall {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .body {
+    padding-right: calc(var(--gutter) + var(--rail));
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  /* Nudge alternate columns so it never reads as a tidy grid. */
+  .cell:nth-child(4n + 2) {
+    translate: 0 30px;
+  }
+  .cell:nth-child(4n + 4) {
+    translate: 0 -18px;
+  }
+}
